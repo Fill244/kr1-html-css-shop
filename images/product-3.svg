@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Термокружка</title>
+  <rect width="640" height="480" rx="28" fill="#fff4ed"/>
+  <circle cx="505" cy="103" r="58" fill="#ffe2d2"/>
+  <circle cx="120" cy="370" r="66" fill="#ffe2d2"/>
+  <path d="M212 139h197l-17 278H229z" fill="#d96843"/>
+  <path d="M229 178h163l-12 202H241z" fill="#ed8b66"/>
+  <path d="M220 130h181c13 0 23-10 23-23v-8H197v8c0 13 10 23 23 23z" fill="#803f31"/>
+  <path d="M241 95h141l-10-27h-121z" fill="#a44b36"/>
+  <path d="M409 190h41c38 0 57 28 57 61s-19 61-57 61h-36" fill="none" stroke="#803f31" stroke-linecap="round" stroke-width="22"/>
+  <path d="M257 212v125" stroke="#f7c3ae" stroke-linecap="round" stroke-width="10"/>
+  <path d="M268 417h88" stroke="#c75d3d" stroke-linecap="round" stroke-width="10"/>
+</svg>

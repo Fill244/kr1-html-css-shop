@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Беспроводные наушники</title>
+  <rect width="640" height="480" rx="28" fill="#eef5ff"/>
+  <circle cx="510" cy="105" r="55" fill="#dceaff"/>
+  <circle cx="118" cy="365" r="74" fill="#dceaff"/>
+  <path d="M180 250v-52c0-81 62-147 140-147s140 66 140 147v52" fill="none" stroke="#174b91" stroke-linecap="round" stroke-width="34"/>
+  <rect x="146" y="222" width="85" height="145" rx="38" fill="#2869bd"/>
+  <rect x="409" y="222" width="85" height="145" rx="38" fill="#2869bd"/>
+  <rect x="163" y="240" width="51" height="109" rx="24" fill="#76a9e8"/>
+  <rect x="426" y="240" width="51" height="109" rx="24" fill="#76a9e8"/>
+  <path d="M274 391h92" stroke="#9ab9e6" stroke-linecap="round" stroke-width="8"/>
+</svg>

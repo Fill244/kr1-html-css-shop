@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Городской рюкзак</title>
+  <rect width="640" height="480" rx="28" fill="#edf7f1"/>
+  <circle cx="500" cy="92" r="52" fill="#d8eee0"/>
+  <circle cx="130" cy="388" r="68" fill="#d8eee0"/>
+  <path d="M235 153c0-47 38-85 85-85s85 38 85 85" fill="none" stroke="#397658" stroke-width="20"/>
+  <path d="M192 168c0-22 18-40 40-40h176c22 0 40 18 40 40l24 224c3 28-18 52-46 52H214c-28 0-49-24-46-52z" fill="#4d966e"/>
+  <path d="M220 245c0-20 16-36 36-36h128c20 0 36 16 36 36v77H220z" fill="#74b58e"/>
+  <path d="M272 285h96v68c0 16-13 29-29 29h-38c-16 0-29-13-29-29z" fill="#397658"/>
+  <path d="M190 193l-39 144M450 193l39 144" fill="none" stroke="#397658" stroke-linecap="round" stroke-width="17"/>
+  <path d="M298 169h44" stroke="#b7ddc3" stroke-linecap="round" stroke-width="8"/>
+</svg>
