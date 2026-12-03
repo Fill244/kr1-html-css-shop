@@ -46,14 +46,24 @@
   <main>
     <!-- Основное содержимое страницы -->
     <section class="hero">
+      <p class="hero__eyebrow">Магазин игровой периферии</p>
       <h1>Игровая периферия для точной игры</h1>
       <p>
         Мыши, клавиатуры, гарнитуры и микрофоны от Logitech, Razer, HyperX и других
         брендов. Выберите оборудование под свой стиль игры, изучите подробности
         и соберите удобный сетап для тренировок, рейтинговых матчей и стримов.
       </p>
-      <a class="button button--primary" href="#popular">Подобрать оборудование</a>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#popular">Смотреть хиты</a>
+        <a class="button button--secondary" href="catalog.html">Открыть каталог</a>
+      </div>
     </section>
+
+    <ul class="store-benefits" aria-label="Преимущества магазина">
+      <li><span aria-hidden="true">⌕</span><div><strong>Легко выбрать</strong><small>Удобные категории и фильтры</small></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Только нужное</strong><small>Популярные модели для сетапа</small></div></li>
+      <li><span aria-hidden="true">↗</span><div><strong>Всё под рукой</strong><small>Описание, цена и заказ в карточке</small></div></li>
+    </ul>
 
     <section class="section" id="advantages">
       <h2>Соберите удобный игровой сетап</h2>
@@ -122,6 +132,25 @@
             class="button button--primary product-card__button"
             type="button"
             data-product="Razer BlackShark V2 Pro"
+          >
+            Заказать
+          </button>
+        </article>
+
+        <article class="product-card product-card--new">
+          <span class="product-card__badge">Для точного контроля</span>
+          <a class="product-card__details-link" href="product.html?id=9">
+            <img class="product-card__image" src="https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g640/g640-gallery-1-new.png" alt="Игровой коврик Logitech G640" width="640" height="480" loading="lazy">
+            <span class="product-card__category">Коврики</span>
+            <h3 class="product-card__title">Logitech G640</h3>
+          </a>
+          <p class="product-card__description">Большой тканевый коврик с ровной поверхностью и нескользящей основой для свободных движений мыши.</p>
+          <p class="product-card__price">Цена: 2 990 руб.</p>
+          <a class="product-card__detail-link" href="product.html?id=9">Подробнее о товаре</a>
+          <button
+            class="button button--primary product-card__button"
+            type="button"
+            data-product="Logitech G640"
           >
             Заказать
           </button>
