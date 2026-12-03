@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Главная страница учебного интернет-магазина: преимущества, популярные товары, отзывы и вопросы.">
-  <title>Учебный интернет-магазин</title>
+  <meta name="description" content="Игровая периферия Logitech, Razer, HyperX и SteelSeries: мыши, клавиатуры, гарнитуры и оборудование для стримов.">
+  <title>Игровая периферия — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,9 +27,6 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="product.html">Карточка товара</a>
-          </li>
-          <li class="site-nav__item">
             <a class="site-nav__link" href="order.html">Заявка</a>
           </li>
           <li class="site-nav__item">
@@ -36,9 +38,6 @@
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
           </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
-          </li>
         </ul>
       </nav>
     </div>
@@ -47,70 +46,82 @@
   <main>
     <!-- Основное содержимое страницы -->
     <section class="hero">
-      <h1>Учебный интернет-магазин</h1>
+      <h1>Игровая периферия для точной игры</h1>
       <p>
-        Подбирайте полезные вещи для учёбы, работы и повседневных дел.
-        В каталоге собраны практичные товары с понятными характеристиками,
-        подробными описаниями и удобной формой заявки.
+        Мыши, клавиатуры, гарнитуры и микрофоны от Logitech, Razer, HyperX и других
+        брендов. Выберите оборудование под свой стиль игры, изучите подробности
+        и соберите удобный сетап для тренировок, рейтинговых матчей и стримов.
       </p>
-      <a class="button button--primary" href="#popular">Перейти к товарам</a>
+      <a class="button button--primary" href="#popular">Подобрать оборудование</a>
     </section>
 
     <section class="section" id="advantages">
-      <h2>Преимущества проекта</h2>
+      <h2>Соберите удобный игровой сетап</h2>
 
       <ul class="advantages-list">
-        <li>понятная HTML-структура;</li>
-        <li>семантические блоки страницы;</li>
-        <li>подключение внешнего CSS-файла;</li>
-        <li>подготовка к разработке многостраничного сайта.</li>
+        <li>Подберите мышь под хват, чувствительность и любимый жанр игры.</li>
+        <li>Сравните механические клавиатуры, гарнитуры и устройства для стримов.</li>
+        <li>Откройте карточку товара, чтобы прочитать описание и узнать цену.</li>
+        <li>Добавляйте понравившиеся устройства в корзину и оформляйте заявку.</li>
       </ul>
     </section>
 
     <section class="section" id="popular">
-      <h2>Популярные товары</h2>
+      <h2>Популярная игровая периферия</h2>
 
       <div class="products-grid">
         <article class="product-card product-card--featured">
-          <span class="product-card__badge">Хит</span>
-          <img class="product-card__image" src="images/product-1.svg" alt="Беспроводные наушники синего цвета" width="640" height="480">
-          <h3 class="product-card__title">Беспроводные наушники</h3>
-          <p class="product-card__description">Лёгкие наушники с мягкими амбушюрами, удобным оголовьем и простым управлением. Подойдут для музыки, видеозвонков и занятий в дороге.</p>
-          <p class="product-card__price">Цена: 1000 руб.</p>
+          <span class="product-card__badge">Киберспорт</span>
+          <a class="product-card__details-link" href="product.html?id=1">
+            <img class="product-card__image" src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Игровая мышь Logitech G PRO X SUPERLIGHT 2" width="640" height="480" loading="lazy">
+            <span class="product-card__category">Мыши</span>
+            <h3 class="product-card__title">Logitech G PRO X SUPERLIGHT 2</h3>
+          </a>
+          <p class="product-card__description">Лёгкая беспроводная мышь с сенсором HERO 2 и подключением LIGHTSPEED. Создана для точных движений, быстрых реакций и долгих игровых сессий без лишнего веса и проводов.</p>
+          <p class="product-card__price">Цена: 15 990 руб.</p>
+          <a class="product-card__detail-link" href="product.html?id=1">Подробнее о товаре</a>
           <button
             class="button button--primary product-card__button"
             type="button"
-            data-product="Беспроводные наушники"
+            data-product="Logitech G PRO X SUPERLIGHT 2"
           >
             Заказать
           </button>
         </article>
 
         <article class="product-card product-card--new">
-          <span class="product-card__badge">Новинка</span>
-          <img class="product-card__image" src="images/product-2.svg" alt="Вместительный городской рюкзак" width="640" height="480">
-          <h3 class="product-card__title">Городской рюкзак</h3>
-          <p class="product-card__description">Вместительное основное отделение и отдельный карман помогают аккуратно разместить учебники, ноутбук и необходимые мелочи.</p>
-          <p class="product-card__price">Цена: 1500 руб.</p>
+          <span class="product-card__badge">Механика</span>
+          <a class="product-card__details-link" href="product.html?id=4">
+            <img class="product-card__image" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Игровая клавиатура Razer BlackWidow V4 Pro" width="640" height="480" loading="lazy">
+            <span class="product-card__category">Клавиатуры</span>
+            <h3 class="product-card__title">Razer BlackWidow V4 Pro</h3>
+          </a>
+          <p class="product-card__description">Полноразмерная механическая клавиатура с программируемыми макроклавишами, мультимедийным управлением и яркой RGB-подсветкой Chroma. Позволяет настроить команды и подсветку под каждую игру.</p>
+          <p class="product-card__price">Цена: 24 990 руб.</p>
+          <a class="product-card__detail-link" href="product.html?id=4">Подробнее о товаре</a>
           <button
             class="button button--primary product-card__button"
             type="button"
-            data-product="Городской рюкзак"
+            data-product="Razer BlackWidow V4 Pro"
           >
             Заказать
           </button>
         </article>
 
         <article class="product-card product-card--discount">
-          <span class="product-card__badge">Скидка</span>
-          <img class="product-card__image" src="images/product-3.svg" alt="Термокружка с крышкой" width="640" height="480">
-          <h3 class="product-card__title">Термокружка</h3>
-          <p class="product-card__description">Удобная кружка с крышкой для любимого напитка. Компактный формат легко поместится в сумке и пригодится в поездке или на работе.</p>
-          <p class="product-card__price">Цена: 2000 руб.</p>
+          <span class="product-card__badge">Беспроводная</span>
+          <a class="product-card__details-link" href="product.html?id=6">
+            <img class="product-card__image" src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Игровая гарнитура Razer BlackShark V2 Pro" width="640" height="480" loading="lazy">
+            <span class="product-card__category">Гарнитуры</span>
+            <h3 class="product-card__title">Razer BlackShark V2 Pro</h3>
+          </a>
+          <p class="product-card__description">Беспроводная гарнитура с мягкими чашками и направленным микрофоном для командных матчей. Объёмное позиционирование звука помогает лучше ориентироваться в игре и слышать важные детали.</p>
+          <p class="product-card__price">Цена: 19 990 руб.</p>
+          <a class="product-card__detail-link" href="product.html?id=6">Подробнее о товаре</a>
           <button
             class="button button--primary product-card__button"
             type="button"
-            data-product="Термокружка"
+            data-product="Razer BlackShark V2 Pro"
           >
             Заказать
           </button>
@@ -206,12 +217,13 @@
     </section>
 
     <aside class="aside-info">
-      <h2>Информация для студентов</h2>
+      <h2>Начните с главного</h2>
       <p>
-        На следующих практических занятиях этот проект будет расширяться:
-        появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-        БЭМ-структура и адаптивная версия сайта.
+        Для универсального старта выберите игровую мышь и коврик подходящего
+        размера, а затем дополните комплект гарнитурой. Откройте каталог —
+        в нём можно искать устройства, фильтровать их по типу и сортировать по цене.
       </p>
+      <a class="button button--secondary" href="catalog.html">Открыть каталог</a>
     </aside>
   </main>
 
@@ -220,6 +232,21 @@
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
+  <aside class="cart-widget" aria-label="Корзина">
+    <section class="cart-popover" id="cart-popover" aria-labelledby="cart-popover-title" hidden>
+      <div class="cart-popover__header">
+        <h2 id="cart-popover-title">Корзина</h2>
+        <button class="cart-popover__close" id="cart-close" type="button" aria-label="Закрыть корзину">&times;</button>
+      </div>
+      <div class="cart-popover__items" id="mini-cart-items"></div>
+      <p class="cart-popover__total">Итого: <strong id="mini-cart-total">0 руб.</strong></p>
+      <a class="button button--primary" href="cart.html">Открыть корзину</a>
+    </section>
+    <button class="cart-widget__toggle" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-popover" aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span class="cart-widget__count" id="cart-count">0</span>
+    </button>
+  </aside>
   <a class="button button--primary to-top" href="#">Наверх</a>
 
   <dialog

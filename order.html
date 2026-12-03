@@ -6,6 +6,11 @@
   <meta name="description" content="Форма оформления заявки в учебном интернет-магазине.">
   <title>Заявка — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/validation.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,9 +26,6 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="product.html">Карточка товара</a>
-          </li>
-          <li class="site-nav__item">
             <a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a>
           </li>
           <li class="site-nav__item">
@@ -34,9 +36,6 @@
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -132,6 +131,7 @@
           <button class="button button--primary" type="submit">Отправить заявку</button>
         </div>
       </form>
+      <p class="success-message" id="success-message" role="status" hidden></p>
     </section>
   </main>
 
@@ -140,6 +140,21 @@
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
+  <aside class="cart-widget" aria-label="Корзина">
+    <section class="cart-popover" id="cart-popover" aria-labelledby="cart-popover-title" hidden>
+      <div class="cart-popover__header">
+        <h2 id="cart-popover-title">Корзина</h2>
+        <button class="cart-popover__close" id="cart-close" type="button" aria-label="Закрыть корзину">&times;</button>
+      </div>
+      <div class="cart-popover__items" id="mini-cart-items"></div>
+      <p class="cart-popover__total">Итого: <strong id="mini-cart-total">0 руб.</strong></p>
+      <a class="button button--primary" href="cart.html">Открыть корзину</a>
+    </section>
+    <button class="cart-widget__toggle" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-popover" aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span class="cart-widget__count" id="cart-count">0</span>
+    </button>
+  </aside>
   <a class="button button--primary to-top" href="#">Наверх</a>
 </body>
 </html>

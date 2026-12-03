@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина учебного интернет-магазина.">
+  <title>Корзина — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Корзина</span>
+    </nav>
+
+    <section class="section">
+      <h1>Корзина</h1>
+      <div id="cart-items"></div>
+      <p class="cart-total">Итого: <strong id="cart-total">0 руб.</strong></p>
+      <a class="button button--primary" href="order.html">Оформить заявку</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+  <aside class="cart-widget" aria-label="Корзина">
+    <section class="cart-popover" id="cart-popover" aria-labelledby="cart-popover-title" hidden>
+      <div class="cart-popover__header">
+        <h2 id="cart-popover-title">Корзина</h2>
+        <button class="cart-popover__close" id="cart-close" type="button" aria-label="Закрыть корзину">&times;</button>
+      </div>
+      <div class="cart-popover__items" id="mini-cart-items"></div>
+      <p class="cart-popover__total">Итого: <strong id="mini-cart-total">0 руб.</strong></p>
+      <a class="button button--primary" href="cart.html">Открыть корзину</a>
+    </section>
+    <button class="cart-widget__toggle" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-popover" aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span class="cart-widget__count" id="cart-count">0</span>
+    </button>
+  </aside>
+  <a class="button button--primary to-top" href="#">Наверх</a>
+</body>
+</html>
