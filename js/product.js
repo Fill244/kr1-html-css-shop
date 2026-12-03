@@ -24,13 +24,9 @@ function initProductPage() {
     ? 'В наличии'
     : 'Нет в наличии';
 
-  const addButton = document.querySelector('#product-add-to-cart');
-  if (addButton) {
-    addButton.disabled = !product.isAvailable;
-    addButton.textContent = product.isAvailable ? 'Добавить в корзину' : 'Нет в наличии';
-    addButton.addEventListener('click', () => {
-      window.shopCart.add(product.id);
-      addButton.textContent = 'Добавлено в корзину';
-    });
+  const quantityControl = document.querySelector('#product-quantity-control');
+  if (quantityControl) {
+    quantityControl.dataset.productId = String(product.id);
+    renderProductQuantityControls();
   }
 }

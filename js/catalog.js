@@ -89,26 +89,15 @@ function initCatalog() {
       detailsLink.href = `product.html?id=${product.id}`;
       detailsLink.append(image, categoryLabel, title, description, price);
 
-      if (product.isAvailable) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'button button--primary product-card__button';
-        button.textContent = 'В корзину';
-        button.addEventListener('click', () => {
-          window.shopCart.add(product.id);
-        });
-        card.append(detailsLink, button);
-      } else {
-        const unavailable = document.createElement('button');
-        unavailable.type = 'button';
-        unavailable.className = 'button button--primary product-card__button';
-        unavailable.textContent = 'Нет в наличии';
-        unavailable.disabled = true;
-        card.append(detailsLink, unavailable);
-      }
+      const quantityControl = document.createElement('div');
+      quantityControl.className = 'product-quantity-control product-card__quantity';
+      quantityControl.dataset.productId = String(product.id);
+      card.append(detailsLink, quantityControl);
 
       container.append(card);
     });
+
+    renderProductQuantityControls();
   };
 
   searchInput.addEventListener('input', renderProducts);

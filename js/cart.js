@@ -22,6 +22,82 @@ function updateCartCount() {
   cartCount.textContent = String(quantity);
 }
 
+function createQuantityStepper(product, quantity) {
+  const stepper = document.createElement('div');
+  stepper.className = 'quantity-stepper';
+  stepper.setAttribute('role', 'group');
+  stepper.setAttribute('aria-label', `Количество товара ${product.title}`);
+
+  const decreaseButton = document.createElement('button');
+  decreaseButton.type = 'button';
+  decreaseButton.className = 'quantity-stepper__button';
+  decreaseButton.dataset.cartAction = 'decrease';
+  decreaseButton.dataset.productId = String(product.id);
+  decreaseButton.setAttribute('aria-label', `Уменьшить количество: ${product.title}`);
+  decreaseButton.textContent = '−';
+
+  const quantityValue = document.createElement('span');
+  quantityValue.className = 'quantity-stepper__value';
+  quantityValue.setAttribute('aria-live', 'polite');
+  quantityValue.textContent = String(quantity);
+
+  const increaseButton = document.createElement('button');
+  increaseButton.type = 'button';
+  increaseButton.className = 'quantity-stepper__button';
+  increaseButton.dataset.cartAction = 'add';
+  increaseButton.dataset.productId = String(product.id);
+  increaseButton.setAttribute('aria-label', `Увеличить количество: ${product.title}`);
+  increaseButton.textContent = '+';
+  increaseButton.disabled = !product.isAvailable;
+
+  stepper.append(decreaseButton, quantityValue, increaseButton);
+  return stepper;
+}
+
+function renderProductQuantityControls() {
+  document.querySelectorAll('.product-quantity-control').forEach((container) => {
+    const productId = Number(container.dataset.productId);
+    const product = products.find((item) => item.id === productId);
+    if (!product) return;
+
+    const quantity = window.shopCart.quantity(productId);
+    if (quantity > 0) {
+      const inCart = document.createElement('div');
+      inCart.className = 'product-quantity-control__in-cart';
+
+      const status = document.createElement('span');
+      status.className = 'product-quantity-control__status';
+      status.textContent = 'В корзине';
+
+      inCart.append(status, createQuantityStepper(product, quantity));
+      container.replaceChildren(inCart);
+      return;
+    }
+
+    const addButton = document.createElement('button');
+    addButton.type = 'button';
+    addButton.className = 'button button--primary product-card__button';
+    addButton.dataset.cartAction = 'add';
+    addButton.dataset.productId = String(product.id);
+    addButton.textContent = product.isAvailable ? 'В корзину' : 'Нет в наличии';
+    addButton.disabled = !product.isAvailable;
+    container.replaceChildren(addButton);
+  });
+}
+
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const button = event.target.closest('button[data-cart-action]');
+  if (!button) return;
+
+  const productId = Number(button.dataset.productId);
+  if (button.dataset.cartAction === 'decrease') {
+    window.shopCart.decrease(productId);
+  } else {
+    window.shopCart.add(productId);
+  }
+});
+
 function initCartWidget() {
   const toggle = document.querySelector('#cart-toggle');
   const popover = document.querySelector('#cart-popover');
@@ -42,7 +118,10 @@ function initCartWidget() {
   }
 
   document.addEventListener('click', (event) => {
-    if (!popover.hidden && !event.target.closest('.cart-widget')) {
+    const clickedInsideWidget = event.composedPath().some((target) => (
+      target instanceof Element && target.matches('.cart-widget')
+    ));
+    if (!popover.hidden && !clickedInsideWidget) {
       setOpen(false);
     }
   });
@@ -53,6 +132,10 @@ function initCartWidget() {
 }
 
 window.shopCart = {
+  quantity(productId) {
+    const item = readCart().find((cartItem) => cartItem.id === productId);
+    return item ? item.quantity : 0;
+  },
   add(productId) {
     const cart = readCart();
     const item = cart.find((cartItem) => cartItem.id === productId);
@@ -61,6 +144,19 @@ window.shopCart = {
     } else {
       cart.push({ id: productId, quantity: 1 });
     }
+    writeCart(cart);
+  },
+  decrease(productId) {
+    const cart = readCart();
+    const item = cart.find((cartItem) => cartItem.id === productId);
+    if (!item) return;
+
+    if (item.quantity <= 1) {
+      writeCart(cart.filter((cartItem) => cartItem.id !== productId));
+      return;
+    }
+
+    item.quantity -= 1;
     writeCart(cart);
   },
   remove(productId) {
@@ -72,6 +168,8 @@ window.shopCart = {
 };
 
 function renderCart() {
+  renderProductQuantityControls();
+
   const container = document.querySelector('#cart-items');
   const totalElement = document.querySelector('#cart-total');
   const miniContainer = document.querySelector('#mini-cart-items');
@@ -112,8 +210,7 @@ function renderCart() {
     const title = document.createElement('h3');
     title.textContent = product.title;
 
-    const quantity = document.createElement('p');
-    quantity.textContent = `Количество: ${cartItem.quantity}`;
+    const quantity = createQuantityStepper(product, cartItem.quantity);
 
     const price = document.createElement('p');
     price.textContent = `Сумма: ${formatPrice(product.price * cartItem.quantity)}`;
