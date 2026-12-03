@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Игровая периферия Logitech, Razer, HyperX и SteelSeries: мыши, клавиатуры, гарнитуры и оборудование для стримов.">
-  <title>Игровая периферия — ShopProject</title>
+  <title>VOLT GEAR — игровая периферия для победы</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.tailwindcss.com" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/lighthouse-status.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <a class="site-header__logo" href="index.html">VOLT GEAR</a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -27,16 +27,16 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заявка</a>
+            <a class="site-nav__link" href="order.html">Заказ</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+            <a class="site-nav__link" href="index.html#advantages">Категории</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+            <a class="site-nav__link" href="index.html#popular">Хиты</a>
           </li>
         </ul>
       </nav>
@@ -46,38 +46,63 @@
   <main>
     <!-- Основное содержимое страницы -->
     <section class="hero">
-      <p class="hero__eyebrow">Магазин игровой периферии</p>
-      <h1>Игровая периферия для точной игры</h1>
-      <p>
-        Мыши, клавиатуры, гарнитуры и микрофоны от Logitech, Razer, HyperX и других
-        брендов. Выберите оборудование под свой стиль игры, изучите подробности
-        и соберите удобный сетап для тренировок, рейтинговых матчей и стримов.
-      </p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#popular">Смотреть хиты</a>
-        <a class="button button--secondary" href="catalog.html">Открыть каталог</a>
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span aria-hidden="true"></span> ТВОЙ СЕТАП. ТВОИ ПРАВИЛА.</p>
+        <h1>Играй на своём <span>уровне</span></h1>
+        <p>
+          Точная периферия для тех, кто не привык уступать. Выбирай мыши,
+          клавиатуры и гарнитуры от топовых игровых брендов.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#popular">Выбрать экипировку <span aria-hidden="true">↗</span></a>
+          <a class="button button--secondary" href="catalog.html">Весь каталог</a>
+        </div>
+        <div class="hero__proof"><span aria-hidden="true">★★★★★</span> Выбор игроков и стримеров</div>
+      </div>
+      <div class="hero__visual" aria-label="Игровая гарнитура в неоновом свете">
+        <div class="hero__visual-glow"></div>
+        <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&amp;fit=crop&amp;w=1000&amp;q=90" alt="Игровая гарнитура на тёмном фоне" width="640" height="640">
+        <span class="hero__visual-label"><strong>LEVEL UP</strong><small>Почувствуй разницу</small></span>
+        <span class="hero__visual-index">01 / 04</span>
       </div>
     </section>
 
     <ul class="store-benefits" aria-label="Преимущества магазина">
-      <li><span aria-hidden="true">⌕</span><div><strong>Легко выбрать</strong><small>Удобные категории и фильтры</small></div></li>
-      <li><span aria-hidden="true">✓</span><div><strong>Только нужное</strong><small>Популярные модели для сетапа</small></div></li>
-      <li><span aria-hidden="true">↗</span><div><strong>Всё под рукой</strong><small>Описание, цена и заказ в карточке</small></div></li>
+      <li><span aria-hidden="true">01</span><div><strong>Только оригинал</strong><small>Проверенные бренды и модели</small></div></li>
+      <li><span aria-hidden="true">02</span><div><strong>Под твой стиль</strong><small>Подбор для любой игры</small></div></li>
+      <li><span aria-hidden="true">03</span><div><strong>Просто заказать</strong><small>Корзина и заявка за пару кликов</small></div></li>
     </ul>
 
     <section class="section" id="advantages">
-      <h2>Соберите удобный игровой сетап</h2>
+      <p class="section-kicker">НАЙДИ СВОЁ</p>
+      <h2>Экипировка под каждый стиль</h2>
+      <p class="section-lead">Собери сетап, который работает на тебя — от первого клика до решающего раунда.</p>
 
-      <ul class="advantages-list">
-        <li>Подберите мышь под хват, чувствительность и любимый жанр игры.</li>
-        <li>Сравните механические клавиатуры, гарнитуры и устройства для стримов.</li>
-        <li>Откройте карточку товара, чтобы прочитать описание и узнать цену.</li>
-        <li>Добавляйте понравившиеся устройства в корзину и оформляйте заявку.</li>
-      </ul>
+      <div class="category-grid">
+        <a class="category-card category-card--mouse" href="catalog.html?category=Мыши">
+          <span class="category-card__number">01 / CONTROL</span><span class="category-card__icon" aria-hidden="true">⌖</span>
+          <strong>Мыши</strong><span>Скорость и точность</span><b aria-hidden="true">↗</b>
+        </a>
+        <a class="category-card category-card--keyboard" href="catalog.html?category=Клавиатуры">
+          <span class="category-card__number">02 / INPUT</span><span class="category-card__icon" aria-hidden="true">⌨</span>
+          <strong>Клавиатуры</strong><span>Каждое нажатие — в цель</span><b aria-hidden="true">↗</b>
+        </a>
+        <a class="category-card category-card--headset" href="catalog.html?category=Гарнитуры">
+          <span class="category-card__number">03 / SOUND</span><span class="category-card__icon" aria-hidden="true">◖</span>
+          <strong>Гарнитуры</strong><span>Слышать больше других</span><b aria-hidden="true">↗</b>
+        </a>
+        <a class="category-card category-card--stream" href="catalog.html?category=Микрофоны">
+          <span class="category-card__number">04 / CREATE</span><span class="category-card__icon" aria-hidden="true">◉</span>
+          <strong>Для стрима</strong><span>Твой голос — твой бренд</span><b aria-hidden="true">↗</b>
+        </a>
+      </div>
     </section>
 
     <section class="section" id="popular">
-      <h2>Популярная игровая периферия</h2>
+      <div class="section-heading">
+        <div><p class="section-kicker">ВЫБОР СООБЩЕСТВА</p><h2>Хиты игровой периферии</h2></div>
+        <a class="section-heading__link" href="catalog.html">Все товары <span aria-hidden="true">↗</span></a>
+      </div>
 
       <div class="products-grid">
         <article class="product-card product-card--featured">
@@ -189,7 +214,7 @@
         <summary class="faq__question">Как оформить заявку?</summary>
         <p class="faq__answer">
           Выберите понравившийся товар и нажмите «Заказать» в его карточке — название
-          товара появится в форме. Также можно перейти на страницу «Заявка» из меню,
+          товара появится в форме. Также можно перейти на страницу «Заказ» из меню,
           указать тему обращения, оставить контакты и, если нужно, написать комментарий.
           После заполнения обязательных полей подтвердите согласие на обработку данных
           и нажмите «Отправить заявку».
@@ -257,8 +282,16 @@
   </main>
 
   <footer class="site-footer" id="contacts">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    <p>&copy; 2026 VOLT GEAR. Играй на своём уровне.</p>
+    <p>Игровая периферия для тех, кто выбирает точность.</p>
+    <div class="lighthouse-status" data-lighthouse-status data-state="loading">
+      <span class="lighthouse-status__dot" aria-hidden="true"></span>
+      <span class="lighthouse-status__label">Google Lighthouse</span>
+      <span class="lighthouse-status__value" aria-live="polite">Загружаем статус…</span>
+      <a class="lighthouse-status__link" href="https://github.com/Fill244/kr1-html-css-shop/actions/workflows/lighthouse.yml" target="_blank" rel="noopener noreferrer">
+        Открыть отчёт <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </footer>
 
   <aside class="cart-widget" aria-label="Корзина">

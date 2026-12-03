@@ -12,7 +12,7 @@ function initProductPage() {
     return;
   }
 
-  document.title = `${product.title} — Учебный интернет-магазин`;
+  document.title = `${product.title} — VOLT GEAR`;
   document.querySelector('#product-title').textContent = product.title;
   document.querySelector('#product-description').textContent = product.description;
   document.querySelector('#product-image').src = product.image;

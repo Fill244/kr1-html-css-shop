@@ -7,6 +7,11 @@ function initCatalog() {
 
   if (!container || !searchInput || !categorySelect || !sortSelect) return;
 
+  const requestedCategory = new URLSearchParams(window.location.search).get('category');
+  if ([...categorySelect.options].some((option) => option.value === requestedCategory)) {
+    categorySelect.value = requestedCategory;
+  }
+
   const renderProducts = () => {
     const query = searchInput.value.trim().toLowerCase();
     const category = categorySelect.value;
